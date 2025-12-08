@@ -1,7 +1,8 @@
-from room import Room
-from guest import Guest
-from reservation import Reservation
-from admin import Admin
+from .room import Room
+from .guest import Guest
+from .reservation import Reservation
+from .admin import Admin
+
 
 class Hotel:
     def __init__(self):
@@ -49,18 +50,18 @@ class Hotel:
         return None
 
     def cancel_reservation(self, ref):
-        for r in self.reservations:
-            if r.reference == ref:
-                r.room.is_available = True
-                self.reservations.remove(r)
-                print(f"Reservation {ref} cancelled. Room {r.room.number} is now available.")
+        for aReservation in self.reservations:
+            if aReservation.reference == ref:
+                aReservation.room.is_available = True
+                self.reservations.remove(aReservation)
+                print(f"Reservation {ref} cancelled. Room {aReservation.room.number} is now available.")
                 return
         print("Reservation not found.")
 
     def view_all_reservations(self):
         print("\nAll Reservations:")
-        for r in self.reservations:
-            print(f"{r.reference} | Room {r.room.number} | Guest: {r.guest.name} | ₦{r.total_price}")
+        for aReservation in self.reservations:
+            print(f"{aReservation.reference} | Room {aReservation.room.number} | Guest: {aReservation.guest.name} | ₦{aReservation.total_price}")
 
     def mark_maintenance(self, room_number):
         for room in self.rooms:
